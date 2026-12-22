@@ -1,0 +1,48 @@
+﻿{
+    "summary":  "The product development meeting on 22 December 2026 focused on upcoming deliverables and team priorities, emphasizing reliability over new features.",
+    "actionItems":  [
+                        {
+                            "title":  "Complete the API integration tests",
+                            "owner":  "Alex",
+                            "dueDate":  "2027-01-05",
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Alex must complete the API integration tests by 2027-01-05.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  false,
+                            "warnings":  [
+
+                                         ]
+                        },
+                        {
+                            "title":  "Fix the authentication defect",
+                            "owner":  "Sarah",
+                            "dueDate":  "2027-01-03",
+                            "priority":  "HIGH",
+                            "sourceEvidence":  "Sarah must urgently fix the authentication defect by 2027-01-03.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  false,
+                            "warnings":  [
+
+                                         ]
+                        },
+                        {
+                            "title":  "Update the deployment documentation",
+                            "owner":  "Daniel",
+                            "dueDate":  "2027-01-08",
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Daniel will update the deployment documentation by 2027-01-08.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  false,
+                            "warnings":  [
+
+                                         ]
+                        }
+                    ],
+    "quality":  {
+                    "totalTasks":  3,
+                    "verifiedEvidence":  3,
+                    "needsReview":  0
+                },
+    "referenceDate":  "2026-12-22",
+    "reviewRequired":  true
+}

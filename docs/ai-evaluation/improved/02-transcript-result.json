@@ -1,0 +1,49 @@
+﻿{
+    "summary":  "The team discussed the website launch, noting that Priya will finish the landing page tomorrow and James must send the updated design in two days. It was also noted that the mobile layout needs to be checked.",
+    "actionItems":  [
+                        {
+                            "title":  "Finish the landing page",
+                            "owner":  "Priya",
+                            "dueDate":  "2026-12-23",
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Priya will finish the landing page tomorrow.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Confirm the interpreted deadline against the source."
+                                         ]
+                        },
+                        {
+                            "title":  "Send the updated design",
+                            "owner":  "James",
+                            "dueDate":  "2026-12-24",
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "James must send the updated design in two days.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Confirm the interpreted deadline against the source."
+                                         ]
+                        },
+                        {
+                            "title":  "Check the mobile layout",
+                            "owner":  null,
+                            "dueDate":  null,
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Someone needs to check the mobile layout.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Owner requires clarification.",
+                                             "Deadline requires clarification."
+                                         ]
+                        }
+                    ],
+    "quality":  {
+                    "totalTasks":  3,
+                    "verifiedEvidence":  3,
+                    "needsReview":  3
+                },
+    "referenceDate":  "2026-12-22",
+    "reviewRequired":  true
+}

@@ -1,0 +1,62 @@
+﻿{
+    "summary":  "Customer onboarding meeting discussing payment integration, training guide, account migration records, onboarding schedule, and past topics like office renovations and security review.",
+    "actionItems":  [
+                        {
+                            "title":  "Resolve the payment integration issue",
+                            "owner":  "Lerato",
+                            "dueDate":  "2027-01-04",
+                            "priority":  "HIGH",
+                            "sourceEvidence":  "Lerato must urgently resolve the payment integration issue by 2027-01-04.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  false,
+                            "warnings":  [
+
+                                         ]
+                        },
+                        {
+                            "title":  "Prepare the customer training guide",
+                            "owner":  null,
+                            "dueDate":  null,
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Prepare the customer training guide.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Owner requires clarification.",
+                                             "Deadline requires clarification."
+                                         ]
+                        },
+                        {
+                            "title":  "Verify the account migration records",
+                            "owner":  null,
+                            "dueDate":  null,
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Someone needs to verify the account migration records.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Owner requires clarification.",
+                                             "Deadline requires clarification."
+                                         ]
+                        },
+                        {
+                            "title":  "Send the updated onboarding schedule",
+                            "owner":  "David",
+                            "dueDate":  "2026-12-23",
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "David will send the updated onboarding schedule tomorrow.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Confirm the interpreted deadline against the source."
+                                         ]
+                        }
+                    ],
+    "quality":  {
+                    "totalTasks":  4,
+                    "verifiedEvidence":  4,
+                    "needsReview":  3
+                },
+    "referenceDate":  "2026-12-22",
+    "reviewRequired":  true
+}
