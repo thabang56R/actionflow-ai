@@ -1,35 +1,59 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import AppLayout from "./components/AppLayout";
+import DashboardPage from "./pages/DashboardPage";
+import AnalysePage from "./pages/AnalysePage";
+import { PageHeader, EmptyState } from "./components/ui";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function PendingPage({ title }: { title: string }) {
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <PageHeader
+        title={title}
+        description="ActionFlow AI workspace"
+      />
+      <EmptyState
+        title="Module under development"
+        description="This feature will be available in the next implementation phase."
+      />
     </>
-  )
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route
+            path="analyse"
+            element={<AnalysePage />}
+          />
+          <Route
+            path="tasks"
+            element={<PendingPage title="All tasks" />}
+          />
+          <Route
+            path="notes"
+            element={<PendingPage title="Saved notes" />}
+          />
+          <Route
+            path="notes/:id"
+            element={<PendingPage title="Note details" />}
+          />
+          <Route
+            path="projects"
+            element={<PendingPage title="Projects" />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
