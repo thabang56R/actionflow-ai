@@ -1,0 +1,7 @@
+Product development meeting - 22 December 2026.
+
+Alex must complete the API integration tests by 2027-01-05.
+Sarah must urgently fix the authentication defect by 2027-01-03.
+Daniel will update the deployment documentation by 2027-01-08.
+
+The team agreed that reliability is more important than adding new features.

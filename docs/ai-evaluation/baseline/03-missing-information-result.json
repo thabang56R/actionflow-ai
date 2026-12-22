@@ -1,0 +1,36 @@
+﻿{
+    "summary":  "Project planning notes covering database backup strategy review, presentation preparation by Michael, and the final report submission deadline.",
+    "actionItems":  [
+                        {
+                            "title":  "Prepare the project presentation",
+                            "owner":  "Michael",
+                            "dueDate":  null,
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "Michael will prepare the project presentation.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Deadline requires clarification."
+                                         ]
+                        },
+                        {
+                            "title":  "Submit the final report",
+                            "owner":  null,
+                            "dueDate":  "2027-01-10",
+                            "priority":  "MEDIUM",
+                            "sourceEvidence":  "The final report must be submitted by 2027-01-10.",
+                            "evidenceVerified":  true,
+                            "requiresReview":  true,
+                            "warnings":  [
+                                             "Owner requires clarification."
+                                         ]
+                        }
+                    ],
+    "quality":  {
+                    "totalTasks":  2,
+                    "verifiedEvidence":  2,
+                    "needsReview":  2
+                },
+    "referenceDate":  "2026-12-22",
+    "reviewRequired":  true
+}

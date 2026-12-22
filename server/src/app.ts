@@ -8,13 +8,22 @@ import type { AppDatabase } from "./database/db.js";
 import { OrganiserService } from
   "./services/organiser.service.js";
 
+import { GeminiService } from
+  "./services/gemini.service.js";
+
 import { createOrganiserRouter } from
   "./routes/organiser.routes.js";
+
+import { createAIRouter } from
+  "./routes/ai.routes.js";
 
 import { errorHandler } from
   "./middleware/error-handler.js";
 
-export function createApp(db: AppDatabase) {
+export function createApp(
+  db: AppDatabase,
+  aiService = new GeminiService()
+) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -40,6 +49,8 @@ export function createApp(db: AppDatabase) {
   const service = new OrganiserService(db);
 
   app.use("/api", createOrganiserRouter(service));
+
+  app.use("/api/ai", createAIRouter(aiService));
 
   app.use((_req, res) => {
     res.status(404).json({
