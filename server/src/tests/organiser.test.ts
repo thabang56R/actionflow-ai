@@ -104,7 +104,16 @@ describe("ActionFlow AI Organiser API", () => {
 
   it("retrieves tasks across multiple notes", async () => {
     await saveNote();
-    await saveNote();
+
+    const second = await request(app)
+      .post("/api/notes")
+      .send({
+        ...sampleNote,
+        title: "Second sprint planning",
+        rawText: sampleNote.rawText + " Follow-up meeting.",
+      });
+
+    expect(second.status).toBe(201);
 
     const response = await request(app).get("/api/tasks");
 

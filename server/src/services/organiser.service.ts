@@ -68,12 +68,21 @@ export class OrganiserService {
           summary
         )
         VALUES (?, ?, ?, ?)
+        ON CONFLICT(project_id, raw_text) DO NOTHING
       `).run(
         input.projectId,
         input.title,
         input.rawText,
         input.summary
       );
+
+      if (result.changes === 0) {
+        throw new ServiceError(
+          409,
+          "These notes have already been saved in this project. " +
+          "Open Saved notes to review the existing entry."
+        );
+      }
 
       const noteId = Number(result.lastInsertRowid);
 

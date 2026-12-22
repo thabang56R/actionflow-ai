@@ -61,6 +61,9 @@ export function createDatabase(
         ON DELETE CASCADE
     );
 
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_notes_unique_content
+      ON notes(project_id, raw_text);
+
     CREATE INDEX IF NOT EXISTS idx_notes_project
       ON notes(project_id);
 
