@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/DashboardPage";
+import TasksPage from "./pages/TasksPage";
 import AnalysePage from "./pages/AnalysePage";
 import { PageHeader, EmptyState } from "./components/ui";
 
@@ -36,7 +37,7 @@ export default function App() {
           />
           <Route
             path="tasks"
-            element={<PendingPage title="All tasks" />}
+            element={<TasksPage />}
           />
           <Route
             path="notes"
@@ -56,4 +57,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-
