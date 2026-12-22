@@ -1,36 +1,54 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import dotenv from "dotenv";
 
-dotenv.config();
+import type { AppDatabase } from "./database/db.js";
 
-export const app = express();
+import { OrganiserService } from
+  "./services/organiser.service.js";
 
-app.disable("x-powered-by");
+import { createOrganiserRouter } from
+  "./routes/organiser.routes.js";
 
-app.use(helmet());
+import { errorHandler } from
+  "./middleware/error-handler.js";
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-  })
-);
+export function createApp(db: AppDatabase) {
+  const app = express();
 
-app.use(express.json({ limit: "100kb" }));
+  app.disable("x-powered-by");
 
-app.get("/api/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    application: "ActionFlow AI",
-    version: "1.0.0",
-    timestamp: new Date().toISOString(),
+  app.use(helmet());
+
+  app.use(cors({
+    origin: process.env.CLIENT_URL ||
+      "http://localhost:5173",
+  }));
+
+  app.use(express.json({ limit: "512kb" }));
+
+  app.get("/api/health", (_req, res) => {
+    res.status(200).json({
+      status: "ok",
+      application: "ActionFlow AI",
+      version: "1.0.0",
+      timestamp: new Date().toISOString(),
+    });
   });
-});
 
-app.use((_req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "Endpoint not found",
+  const service = new OrganiserService(db);
+
+  app.use("/api", createOrganiserRouter(service));
+
+  app.use((_req, res) => {
+    res.status(404).json({
+      success: false,
+      message: "Endpoint not found",
+    });
   });
-});
+
+  app.use(errorHandler);
+
+  return app;
+}

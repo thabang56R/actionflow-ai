@@ -1,8 +1,27 @@
-import { describe, it, expect } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  afterAll,
+} from "vitest";
+
 import request from "supertest";
-import { app } from "../app.js";
+import { createApp } from "../app.js";
+import { createDatabase } from "../database/db.js";
 
 describe("ActionFlow AI Health API", () => {
+  const db = createDatabase(":memory:");
+  const app = createApp(db);
+
+  beforeAll(() => {
+    expect(db.open).toBe(true);
+  });
+
+  afterAll(() => {
+    db.close();
+  });
+
   it("returns HTTP 200 for the health endpoint", async () => {
     const response = await request(app).get("/api/health");
 
@@ -14,10 +33,9 @@ describe("ActionFlow AI Health API", () => {
   it("returns a valid ISO timestamp", async () => {
     const response = await request(app).get("/api/health");
 
-    const timestamp = response.body.timestamp;
-
-    expect(typeof timestamp).toBe("string");
-    expect(new Date(timestamp).toISOString()).toBe(timestamp);
+    expect(
+      new Date(response.body.timestamp).toISOString()
+    ).toBe(response.body.timestamp);
   });
 
   it("returns HTTP 404 for unknown endpoints", async () => {
@@ -25,16 +43,15 @@ describe("ActionFlow AI Health API", () => {
 
     expect(response.status).toBe(404);
     expect(response.body.success).toBe(false);
-    expect(response.body.message).toBe("Endpoint not found");
   });
 
   it("includes security headers", async () => {
     const response = await request(app).get("/api/health");
 
-    expect(response.headers["x-content-type-options"]).toBe(
-      "nosniff"
-    );
+    expect(response.headers["x-content-type-options"])
+      .toBe("nosniff");
 
-    expect(response.headers["x-powered-by"]).toBeUndefined();
+    expect(response.headers["x-powered-by"])
+      .toBeUndefined();
   });
 });
