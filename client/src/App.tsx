@@ -7,6 +7,8 @@ import {
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/DashboardPage";
 import TasksPage from "./pages/TasksPage";
+import NoteDetailPage from "./pages/NoteDetailPage";
+import NotesPage from "./pages/NotesPage";
 import AnalysePage from "./pages/AnalysePage";
 import { PageHeader, EmptyState } from "./components/ui";
 
@@ -41,11 +43,11 @@ export default function App() {
           />
           <Route
             path="notes"
-            element={<PendingPage title="Saved notes" />}
+            element={<NotesPage />}
           />
           <Route
             path="notes/:id"
-            element={<PendingPage title="Note details" />}
+            element={<NoteDetailPage />}
           />
           <Route
             path="projects"
