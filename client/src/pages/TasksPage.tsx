@@ -17,7 +17,7 @@ import {
   FileText,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   actionFlowApi,
@@ -104,7 +104,32 @@ export default function TasksPage() {
   const [priority, setPriority] =
     useState<Priority | "ALL">("ALL");
 
-  const [projectId, setProjectId] = useState("ALL");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const requestedProjectId = searchParams.get("projectId");
+
+  const projectId =
+    requestedProjectId &&
+    /^[1-9]\d*$/.test(requestedProjectId) &&
+    projects.some(
+      (project) => String(project.id) === requestedProjectId
+    )
+      ? requestedProjectId
+      : "ALL";
+
+  function setProjectId(value: string) {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+
+      if (value === "ALL") {
+        next.delete("projectId");
+      } else {
+        next.set("projectId", value);
+      }
+
+      return next;
+    });
+  }
 
   const [editingId, setEditingId] =
     useState<number | null>(null);
