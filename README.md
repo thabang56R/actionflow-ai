@@ -374,3 +374,41 @@ LinkedIn: https://www.linkedin.com/in/thabang-rakeng-24b36336b
 
 Functional technical assessment prototype with automated
 backend testing and manual end-to-end verification.
+
+## Application Screenshots
+
+### Dashboard
+
+Monitor task completion, deadlines, priorities and items requiring clarification.
+
+![ActionFlow AI Dashboard](docs/screenshots/01-dashboard.png)
+
+### AI-Powered Notes Analysis
+
+Transform unstructured meeting notes into summaries and actionable tasks.
+
+![AI Notes Analysis](docs/screenshots/02-ai-analysis.png)
+
+### Human Review and Approval
+
+Review extracted information, inspect source evidence and correct missing details before saving.
+
+![Human Review](docs/screenshots/03-human-review.png)
+
+### Task Management
+
+Manage task priorities, deadlines, ownership, status and project filters.
+
+![Task Management](docs/screenshots/04-task-management.png)
+
+### Saved Notes
+
+Access previously analysed notes and their associated action items.
+
+![Saved Notes](docs/screenshots/05-saved-notes.png)
+
+### Project Management
+
+Organise work into projects and monitor completion progress.
+
+![Project Management](docs/screenshots/06-projects.png)
